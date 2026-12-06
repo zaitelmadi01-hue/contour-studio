@@ -17,6 +17,8 @@ Open `http://localhost:8000/studio/`. The included sample exercises the same con
 
 ## Deploy on Render from GitHub
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/zaitelmadi01-hue/contour-studio)
+
 1. Push the project files to the root of your GitHub repository.
 2. In Render, create a Blueprint from that repository. The included `render.yaml` selects a free Docker web service with a health check at `/health`.
 3. Review the plan in Render before deploying. After deployment, use the generated service URL with `/studio/`.
