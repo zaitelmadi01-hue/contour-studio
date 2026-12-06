@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vectorize logos and flat artwork. Compare both versions and export editable paths.">
+<title>Contour Studio | Logo Vectorizer</title>
+<link rel="stylesheet" href="assets/studio.css">
+<script type="module" src="assets/studio.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="Contour Studio home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2359e8"/><path d="M10 28 20 11l10 17M14 24h12" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="11" r="2.8" fill="white"/><circle cx="10" cy="28" r="2.8" fill="white"/><circle cx="30" cy="28" r="2.8" fill="white"/></svg>
+      <span>Contour<span class="brand-secondary"> Studio</span></span>
+    </a>
+    <nav aria-label="Page"><a href="#workspace" class="current">Vectorizer</a><a href="#help">Help</a></nav>
+    <button type="button" id="header-upload" class="button header-action">Upload images</button>
+  </div>
+</header>
+<main id="workspace">
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">Turn logos into <span>editable vectors.</span></h1>
+    <p>Upload logos or flat artwork, inspect the traced paths, and export at the size you need.</p>
+  </section>
+
+  <section class="upload" id="drop" aria-labelledby="drop-title">
+    <div class="upload-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></div>
+    <h2 id="drop-title">Drop your images here</h2>
+    <p>PNG, JPG or WebP · Up to 12 MB per image</p>
+    <div class="upload-actions">
+      <button class="button primary" id="choose" type="button">Choose images</button>
+      <button class="button" id="sample" type="button">Try a sample</button>
+    </div>
+    <input type="file" id="files" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple hidden>
+  </section>
+  <p class="notice" id="status" role="status" hidden></p>
+  <progress id="progress" aria-label="Batch conversion progress" hidden></progress>
+
+  <section class="compare" aria-labelledby="compare-title">
+    <div class="section-head">
+      <div><h2 id="compare-title">Comparison</h2><p id="compare-caption">Inspect the original and its vector reconstruction.</p></div>
+      <div id="export-controls" class="export-controls" hidden>
+        <label class="sr-only" for="format">Export format</label>
+        <select id="format" aria-label="Export format"><option value="svg">SVG</option><option value="png2k">PNG 2K</option><option value="png4k">PNG 4K</option><option value="png8k">PNG 8K</option><option value="pdf">PDF</option></select>
+        <button type="button" id="zip" class="button primary">Download all ZIP</button>
+      </div>
+    </div>
+    <div id="queue" class="queue" aria-label="Conversions" hidden></div>
+    <div class="viewer">
+      <div class="viewer-toolbar">
+        <div class="viewer-title" id="selected-name">Preview</div>
+        <div class="zoom" aria-label="Synchronized zoom">
+          <button type="button" id="minus" aria-label="Zoom out">−</button>
+          <output id="zoom">100%</output>
+          <button type="button" id="plus" aria-label="Zoom in">+</button>
+          <button type="button" id="fit" class="fit" aria-label="Reset pan and zoom">Fit</button>
+        </div>
+      </div>
+      <div class="panels">
+        <div class="panel"><div class="panel-label"><span class="dot"></span>Original</div><div class="surface" tabindex="0" aria-label="Original image. Use arrow keys to pan and plus or minus to zoom."><img id="original" alt="Original upload" hidden><p id="original-empty">Your source image appears here</p></div></div>
+        <div class="panel"><div class="panel-label"><span class="dot blue"></span>Vector result <span class="result-type">SVG</span></div><div class="surface" tabindex="0" aria-label="Vector result. Use arrow keys to pan and plus or minus to zoom."><img id="vector" alt="Vector reconstruction" hidden><p id="vector-empty">The traced paths appear here</p></div></div>
+      </div>
+      <div class="viewer-footer"><span id="metrics">Zoom and pan are synchronized.</span><button class="button" id="download" type="button" hidden>Download selected</button></div>
+    </div>
+  </section>
+
+  <section id="help" class="help" aria-labelledby="help-title">
+    <h2 id="help-title">Export guide</h2>
+    <div class="guide">
+      <div><h3>SVG</h3><p>Editable paths for design and scaling.</p></div>
+      <div><h3>PNG</h3><p>Choose 2K, 4K or 8K for the longest side.</p></div>
+      <div><h3>PDF</h3><p>Vector artwork for print and sharing.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div><span>Contour Studio</span><span>Raster to vector</span></div></footer>
+</body>
+</html>

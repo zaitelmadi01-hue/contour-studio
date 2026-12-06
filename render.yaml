@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: contour-studio
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CONTOUR_WORKERS
+        value: "1"

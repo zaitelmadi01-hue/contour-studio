@@ -1,0 +1,6 @@
+fastapi==0.165.2
+uvicorn==0.55.0
+Pillow==13.0.0
+numpy==2.5.5
+vtracer==1.0.0
+CairoSVG==2.9.1
