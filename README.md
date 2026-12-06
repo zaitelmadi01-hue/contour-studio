@@ -25,6 +25,32 @@ Open `http://localhost:8000/studio/`. The included sample exercises the same con
 
 The application reads `PORT` and `CONTOUR_WORKERS` from the environment. No API keys are required. Free instances can sleep and restart, and upload history will expire or be lost on restart. Keep one process and one CPU slot on small instances. Measure peak memory and response time with your real logo workload before choosing a commercial compute plan. [Render Free documentation](https://render.com/docs/free) · [Blueprint reference](https://render.com/docs/blueprint-spec)
 
+## Host on PythonAnywhere
+
+The Free account offers one web app with one worker and a monthly renewal. This uses the same conversion engine through a WSGI adapter. [PythonAnywhere free account limits](https://help.pythonanywhere.com/pages/FreeAccountsFeatures)
+
+1. In a PythonAnywhere Bash console, clone this repository and install the Python 3.12 environment:
+
+   ```sh
+   git clone https://github.com/zaitelmadi01-hue/contour-studio.git
+   cd contour-studio
+   python3.12 -m venv .venv
+   .venv/bin/pip install -r requirements-pythonanywhere.txt
+   .venv/bin/python -c 'from studio.wsgi import application; print("Ready")'
+   ```
+
+2. Open **Web → Add a new web app → Manual configuration → Python 3.12**. Set the virtualenv field to `/home/YOUR_USERNAME/contour-studio/.venv`.
+3. Open the WSGI configuration file linked on the **Web** page. Replace its contents with:
+
+   ```python
+   import sys
+
+   sys.path.insert(0, "/home/YOUR_USERNAME/contour-studio")
+   from studio.wsgi import application
+   ```
+
+4. Replace `YOUR_USERNAME` with your PythonAnywhere username, save, then select **Reload**. Check the app at your PythonAnywhere hostname and append `/health` to test its health endpoint.
+
 ## Architecture
 
 - `studio/engine.py` handles raster decoding, candidate tracing, visual scoring and exports. It has no dependency on accounts or payments.
