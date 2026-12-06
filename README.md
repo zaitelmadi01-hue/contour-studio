@@ -72,3 +72,7 @@ Four rasterized Inner Horizons logo variants were tested at 4,098 × 2,732 pixel
 | Alpine Peak | Detail | 6 | 554 | 0.0178 | 0.52 |
 
 The transparent sample reached 0.9936 alpha IoU. A screenshot inspection showed fine seams in the cutout output, especially at shared borders. The current selector balances appearance against the number of editable path commands and cannot guarantee seamless geometry on every input.
+
+A Docker smoke run configured for 0.5 CPU and 512 MiB validated a square 8,192 × 8,192 transparent PNG. Peak RSS was 120.1 MiB in a one-shot process for that sample. This does not measure concurrent traffic or worst-case inputs. The live cloud preview is a separate private preview. Render deployment remains pending.
+
+In a build environment with a custom trusted certificate bundle, pass it as a BuildKit secret with `docker build --secret id=build_ca,src=/path/to/ca-bundle.crt .`. The build uses it for dependency downloads while keeping TLS verification enabled.
